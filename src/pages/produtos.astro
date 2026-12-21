@@ -1,0 +1,76 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import Abertura from '../components/Abertura.astro'
+import BotaoWhatsapp from '../components/BotaoWhatsapp.astro'
+import ListaProdutos from '../components/ListaProdutos.astro'
+import Chamada from '../components/Chamada.astro'
+import Faq from '../components/Faq.astro'
+import { produtos } from '../data/produtos.js'
+import fachada from '../assets/img/frente.webp'
+
+const trilha = [{ nome: 'Produtos', url: '/produtos' }]
+const etapas = [
+  { nome: 'Fundação e estrutura', texto: 'Cimento, areia, brita, vergalhões e lajes pré-moldadas.', links: ['material-bruto', 'lajes-pre-moldadas'] },
+  { nome: 'Paredes e muros', texto: 'Blocos, canaletas, tijolos e muros pré-moldados.', links: ['artefatos-de-cimento', 'muros-pre-moldados'] },
+  { nome: 'Água e esgoto', texto: 'Tubos, conexões e registros, antes de fechar as paredes.', links: ['tubos-e-conexoes'] },
+  { nome: 'Acabamento', texto: 'Revestimentos, tintas, louças, iluminação e acessórios.', links: ['acabamento'] },
+]
+const perguntas = [
+  { p: 'O site mostra os preços?', r: 'Não. Os valores mudam com a quantidade, a medida e a entrega. Peça o preço atual pelo WhatsApp (35) 3294-1140.' },
+  { p: 'Não achei o produto que procuro. E agora?', r: 'O site mostra as linhas principais, mas a loja tem muito mais itens. Mande o nome ou uma foto do produto e a equipe confere o estoque.' },
+  { p: 'Vocês atendem construtoras e pedreiros?', r: 'Sim. Vendemos no atacado e no varejo.' },
+  { p: 'Posso retirar na loja?', r: 'Sim. Você retira na loja, em Alterosa, ou combina a entrega no Sul de Minas.' },
+]
+---
+<Pagina titulo="Produtos: materiais para construção | Serra Negra, Alterosa" descricao="Conheça as linhas da Serra Negra em Alterosa-MG: lajes, material bruto, tubos e conexões, acabamento, artefatos de cimento e muros pré-moldados." trilha={trilha} foto={fachada}>
+  <Abertura titulo="Produtos para a obra inteira" texto="Seis linhas de materiais, da fundação ao último detalhe, com lajes e artefatos de cimento de fabricação própria." trilha={trilha} foto={{ img: fachada, alt: 'Fachada da loja Serra Negra Materiais para Construção em Alterosa' }}>
+    <BotaoWhatsapp />
+  </Abertura>
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao">
+        <h2>Escolha uma linha</h2>
+        <p class="suave">Cada página explica os itens, traz dicas de compra e mostra o que informar para receber um orçamento certo.</p>
+      </div>
+      <ListaProdutos lista={produtos} />
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro">
+      <div class="topo-secao">
+        <h2>O que comprar em cada etapa</h2>
+        <p class="suave">Comprar por etapa evita material parado, ajuda no orçamento e libera espaço no terreno.</p>
+      </div>
+      <ul class="itens">
+        {etapas.map((e) => (
+          <li>
+            <h3>{e.nome}</h3>
+            <p>{e.texto}</p>
+            {e.links.map((s) => <a href={`/produtos/${s}`}>{produtos.find((p) => p.slug === s).nome}</a>)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Atacado, varejo e entrega</h2>
+        <p>Atendemos desde a compra de um item até a obra completa. Construtoras, pedreiros, produtores rurais e famílias compram no mesmo balcão.</p>
+        <p>A loja fica em Alterosa e as entregas chegam ao Sul de Minas. O frete e o prazo dependem da cidade, do peso e do acesso ao local.</p>
+      </div>
+      <div class="pilha">
+        <h2>Antes de pedir o orçamento</h2>
+        <ul class="marcadores">
+          <li>Anote as medidas dos ambientes em metros</li>
+          <li>Separe a lista do pedreiro ou do engenheiro</li>
+          <li>Tire fotos do local, principalmente em reformas</li>
+          <li>Veja se um caminhão consegue chegar até a obra</li>
+          <li>Pense na data em que vai precisar do material</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Faq perguntas={perguntas} />
+  <Chamada />
+</Pagina>

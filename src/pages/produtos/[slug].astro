@@ -1,0 +1,60 @@
+---
+// Gera uma página para cada item de src/data/produtos.js
+import Pagina from '../../layouts/Pagina.astro'
+import Abertura from '../../components/Abertura.astro'
+import BotaoWhatsapp from '../../components/BotaoWhatsapp.astro'
+import ListaProdutos from '../../components/ListaProdutos.astro'
+import Chamada from '../../components/Chamada.astro'
+import Faq from '../../components/Faq.astro'
+import { produtos } from '../../data/produtos.js'
+
+export function getStaticPaths() {
+  return produtos.map((produto) => ({ params: { slug: produto.slug }, props: { produto } }))
+}
+const { produto: p } = Astro.props
+const trilha = [{ nome: 'Produtos', url: '/produtos' }, { nome: p.nome, url: `/produtos/${p.slug}` }]
+const mensagem = `Olá, gostaria de um orçamento de ${p.nome.toLowerCase()}.`
+const relacionados = p.relacionados.map((s) => produtos.find((x) => x.slug === s))
+---
+<Pagina titulo={`${p.titulo} | Serra Negra`} descricao={p.descricao} trilha={trilha} foto={p.foto.img}>
+  <Abertura titulo={p.titulo} texto={p.resumo} trilha={trilha} foto={p.foto}>
+    <BotaoWhatsapp mensagem={mensagem} />
+  </Abertura>
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao">{p.intro.map((t) => <p>{t}</p>)}</div>
+      <div class="topo-secao"><h2>{p.itensTitulo}</h2></div>
+      <ul class="itens">{p.itens.map((i) => <li><h3>{i.nome}</h3><p>{i.texto}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro dois alto">
+      {p.secoes.map((s) => <div class="pilha"><h2>{s.titulo}</h2>{s.paragrafos.map((t) => <p>{t}</p>)}</div>)}
+    </div>
+  </section>
+  <section class="secao">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>O que informar no orçamento</h2>
+        <p class="suave">Com estes dados a equipe responde mais rápido e com o valor certo.</p>
+        <BotaoWhatsapp texto="Enviar pelo WhatsApp" mensagem={mensagem} />
+      </div>
+      <ul class="marcadores">{p.orcamento.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Entrega e pagamento</h2>
+        <p>A loja fica em Alterosa e fazemos entregas no Sul de Minas. O prazo e o frete são confirmados no orçamento.</p>
+        <p>Você pode pagar com dinheiro, cartão ou Pix.</p>
+      </div>
+      <div class="pilha">
+        <h2>Veja também</h2>
+        <ListaProdutos lista={relacionados} />
+      </div>
+    </div>
+  </section>
+  <Faq perguntas={p.faq} titulo={`Dúvidas sobre ${p.nome.toLowerCase()}`} />
+  <Chamada mensagem={mensagem} />
+</Pagina>

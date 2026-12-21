@@ -1,0 +1,58 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import Abertura from '../components/Abertura.astro'
+import BotaoWhatsapp from '../components/BotaoWhatsapp.astro'
+import Faq from '../components/Faq.astro'
+import Chamada from '../components/Chamada.astro'
+import { loja } from '../data/loja.js'
+import fachada from '../assets/img/frente.webp'
+
+const trilha = [{ nome: 'Contato', url: '/contato' }]
+const perguntas = [
+  { p: 'O WhatsApp e o telefone são o mesmo número?', r: 'Sim. Use o (35) 3294-1140 para ligar ou para mandar mensagem no WhatsApp.' },
+  { p: 'Tem estacionamento?', r: 'Sim, a loja tem estacionamento próprio.' },
+  { p: 'Abre no sábado?', r: 'Sim, das 6h30 às 11h30. No domingo a loja fica fechada.' },
+  { p: 'Posso pedir orçamento por e-mail?', r: 'Pode. Use o formulário do site ou escreva para serranegramc@gmail.com.' },
+]
+---
+<Pagina titulo="Contato, endereço e horário | Serra Negra, Alterosa-MG" descricao="Avenida da Saudade, 49, Alterosa-MG. Telefone e WhatsApp (35) 3294-1140. Aberto de segunda a sexta das 6h30 às 17h30 e sábado das 6h30 às 11h30." trilha={trilha} foto={fachada}>
+  <Abertura titulo="Fale com a Serra Negra" texto="Pelo WhatsApp, por telefone ou na loja, em Alterosa." trilha={trilha} foto={{ img: fachada, alt: 'Fachada da loja Serra Negra Materiais para Construção em Alterosa' }}>
+    <BotaoWhatsapp texto="Chamar no WhatsApp" />
+    <a class="botao contorno" href={`tel:${loja.telefoneLink}`}>Ligar</a>
+  </Abertura>
+  <section class="secao">
+    <div class="centro">
+      <ul class="itens">
+        <li><h2>Telefone e WhatsApp</h2><a href={`tel:${loja.telefoneLink}`}>{loja.telefone}</a><p>Para orçamentos, estoque e entregas.</p></li>
+        <li><h2>E-mail</h2><a href={`mailto:${loja.email}`}>{loja.email}</a><p>Ou <a href="/email">envie uma mensagem pelo site</a>.</p></li>
+        <li><h2>Endereço</h2><address>{loja.rua}, {loja.bairro}<br />{loja.cidade} - {loja.estado}</address><a href={loja.mapa} target="_blank" rel="noopener">Abrir no Google Maps</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Horário de funcionamento</h2>
+        <table><tbody>{loja.horarios.map((h) => <tr><th scope="row">{h.dias}</th><td>{h.horas}</td></tr>)}</tbody></table>
+        <p class="suave">Em feriados, confirme pelo telefone antes de vir.</p>
+      </div>
+      <div class="pilha">
+        <h2>Para adiantar o atendimento</h2>
+        <ul class="marcadores">
+          <li>Diga a cidade da obra</li>
+          <li>Mande a lista ou as medidas</li>
+          <li>Envie fotos, se for reforma ou troca de peça</li>
+          <li>Informe se vai retirar ou se precisa de entrega</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao"><h2>Como chegar</h2><p class="suave">Estamos na {loja.rua}, com estacionamento próprio.</p></div>
+      <iframe class="mapa" src={loja.mapaEmbutido} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Mapa da Serra Negra Materiais em Alterosa"></iframe>
+    </div>
+  </section>
+  <Faq perguntas={perguntas} titulo="Dúvidas sobre o atendimento" />
+  <Chamada />
+</Pagina>

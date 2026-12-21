@@ -1,0 +1,8 @@
+---
+const { lista } = Astro.props
+---
+<ul class="produtos">
+  {lista.map((p) => (
+    <li><a href={`/produtos/${p.slug}`}><h3>{p.nome}</h3><p>{p.resumo}</p></a></li>
+  ))}
+</ul>

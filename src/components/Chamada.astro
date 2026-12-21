@@ -1,0 +1,15 @@
+---
+import BotaoWhatsapp from './BotaoWhatsapp.astro'
+import { loja } from '../data/loja.js'
+const { titulo = 'Vamos fazer o seu orçamento?', texto = 'Mande a lista de materiais ou as medidas da obra pelo WhatsApp.', mensagem } = Astro.props
+---
+<section class="secao verde">
+  <div class="centro pilha">
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <div class="botoes">
+      <BotaoWhatsapp texto="Chamar no WhatsApp" mensagem={mensagem} />
+      <a class="botao contorno" href={`tel:${loja.telefoneLink}`}>Ligar {loja.telefone}</a>
+    </div>
+  </div>
+</section>

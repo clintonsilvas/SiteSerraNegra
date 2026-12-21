@@ -1,0 +1,32 @@
+---
+import { menu } from '../data/loja.js'
+import BotaoWhatsapp from './BotaoWhatsapp.astro'
+const { caminho } = Astro.props
+---
+<header class="cabecalho">
+  <div class="centro">
+    <a class="marca" href="/">
+      <img src="/logo.svg" alt="" width="48" height="48" />
+      <span>Serra Negra <small>Materiais para Construção</small></span>
+    </a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        {menu.map((m) => (
+          <li><a href={m.url} aria-current={caminho === m.url ? 'page' : caminho.startsWith(m.url + '/') ? 'true' : undefined}>{m.nome}</a></li>
+        ))}
+      </ul>
+      <BotaoWhatsapp texto="Orçamento" />
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  {
+    const botao = document.querySelector('.abrir-menu')
+    botao.addEventListener('click', () => {
+      const aberto = document.getElementById('menu').classList.toggle('aberto')
+      botao.setAttribute('aria-expanded', aberto)
+      botao.textContent = aberto ? 'Fechar' : 'Menu'
+    })
+  }
+</script>

@@ -1,0 +1,44 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import Abertura from '../components/Abertura.astro'
+import Chamada from '../components/Chamada.astro'
+import { loja, numeros } from '../data/loja.js'
+import fabrica from '../assets/img/fabrica.webp'
+
+const trilha = [{ nome: 'Dados', url: '/dados' }]
+const ficha = [
+  ['Nome', loja.nome],
+  ['CNPJ', loja.cnpj],
+  ['No mercado desde', loja.desde],
+  ['Endereço', `${loja.rua}, ${loja.bairro}, ${loja.cidade} - ${loja.estado}`],
+  ['Área de entrega', 'Sul de Minas'],
+  ['Fabricação própria', 'Lajes pré-moldadas e artefatos de cimento'],
+  ['Tipo de venda', 'Atacado e varejo'],
+  ['Pagamento', loja.pagamento.join(', ')],
+]
+---
+<Pagina titulo="Serra Negra em números | Materiais para construção, Alterosa" descricao="Mais de 8 mil clientes atendidos, 14 mil produtos em estoque e 29 colaboradores. Veja os dados da Serra Negra Materiais, em Alterosa-MG." trilha={trilha} foto={fabrica}>
+  <Abertura titulo="A Serra Negra em números" texto="O tamanho da loja, da equipe e do estoque que atendem a sua obra." trilha={trilha} foto={{ img: fabrica, alt: 'Fábrica da Serra Negra com blocos de cimento empilhados no pátio' }}>
+    <a class="botao" href="/sobre">Conhecer a história</a>
+  </Abertura>
+  <section class="secao verde" style="border-top:2px solid var(--amarelo)">
+    <div class="centro"><dl class="numeros">{numeros.map((n) => <div><dt>{n.valor}</dt><dd>{n.texto}</dd></div>)}</dl></div>
+  </section>
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao"><h2>O que isso muda para você</h2></div>
+      <ul class="itens">
+        <li><h3>Mais itens em estoque</h3><p>Com mais de 14 mil produtos, a chance de resolver tudo em uma só compra é maior.</p></li>
+        <li><h3>Experiência de quem está aqui desde 1990</h3><p>A equipe já viu muitos tipos de obra e ajuda a evitar erros comuns de compra.</p></li>
+        <li><h3>Gente para atender</h3><p>São 29 pessoas entre vendas, escritório, fábrica e entrega.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro">
+      <div class="topo-secao"><h2>Dados da empresa</h2></div>
+      <table><tbody>{ficha.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table>
+    </div>
+  </section>
+  <Chamada />
+</Pagina>

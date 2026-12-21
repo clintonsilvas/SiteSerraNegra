@@ -1,0 +1,16 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import ListaProdutos from '../components/ListaProdutos.astro'
+import { produtos } from '../data/produtos.js'
+---
+<Pagina titulo="Página não encontrada | Serra Negra" descricao="Esta página não existe." indexar={false}>
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao">
+        <h1>Página não encontrada</h1>
+        <p>O endereço pode ter mudado. Volte para o <a href="/">início</a>, veja os <a href="/contato">contatos</a> ou escolha uma linha de produtos.</p>
+      </div>
+      <ListaProdutos lista={produtos} />
+    </div>
+  </section>
+</Pagina>

@@ -1,0 +1,42 @@
+---
+import { loja, menu } from '../data/loja.js'
+import { produtos } from '../data/produtos.js'
+---
+<footer class="rodape">
+  <div class="centro">
+    <div class="colunas">
+      <div class="pilha">
+        <img src="/logo.svg" alt="Logo da Serra Negra" width="72" height="72" loading="lazy" />
+        <p><strong>{loja.nome}</strong><br />Desde {loja.desde} em Alterosa, com entrega no Sul de Minas.</p>
+        <address>
+          {loja.rua}, {loja.bairro}<br />{loja.cidade} - {loja.estado}<br />
+          <a href={`tel:${loja.telefoneLink}`}>{loja.telefone}</a><br />
+          <a href={`mailto:${loja.email}`}>{loja.email}</a>
+        </address>
+      </div>
+      <nav aria-label="Produtos">
+        <h2>Produtos</h2>
+        <ul>{produtos.map((p) => <li><a href={`/produtos/${p.slug}`}>{p.nome}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Páginas do site">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="/">Início</a></li>
+          {menu.map((m) => <li><a href={m.url}>{m.nome}</a></li>)}
+          <li><a href="/email">Enviar mensagem</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Horário</h2>
+        <ul>{loja.horarios.map((h) => <li>{h.dias}: {h.horas}</li>)}</ul>
+        <h2 style="margin-top:24px">Redes sociais</h2>
+        <ul>{loja.redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.nome}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="fim">
+      <span>© {new Date().getFullYear()} Serra Negra Materiais</span>
+      <span>CNPJ {loja.cnpj}</span>
+      <span>Desenvolvido por <a href="https://github.com/clintonsilvas" target="_blank" rel="noopener">Clinton Nogueira</a></span>
+    </div>
+  </div>
+</footer>

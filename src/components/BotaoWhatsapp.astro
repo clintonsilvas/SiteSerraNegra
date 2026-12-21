@@ -1,0 +1,7 @@
+---
+import { linkWhatsapp } from '../data/loja.js'
+const { texto = 'Pedir orçamento', mensagem, numero, classe = '' } = Astro.props
+---
+<a class:list={['botao', classe]} href={linkWhatsapp(mensagem, numero)} target="_blank" rel="noopener">
+  {texto}
+</a>

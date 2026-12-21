@@ -1,0 +1,11 @@
+---
+const { perguntas, titulo = 'Perguntas frequentes' } = Astro.props
+---
+<section class="secao">
+  <div class="centro dois alto">
+    <h2>{titulo}</h2>
+    <div class="faq">
+      {perguntas.map((f) => <div><h3>{f.p}</h3><p>{f.r}</p></div>)}
+    </div>
+  </div>
+</section>

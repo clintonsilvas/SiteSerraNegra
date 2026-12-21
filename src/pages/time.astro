@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets'
+import Pagina from '../layouts/Pagina.astro'
+import Abertura from '../components/Abertura.astro'
+import BotaoWhatsapp from '../components/BotaoWhatsapp.astro'
+import Chamada from '../components/Chamada.astro'
+import { equipe } from '../data/equipe.js'
+import turma from '../assets/img/func.webp'
+
+const trilha = [{ nome: 'Time', url: '/time' }]
+const grupos = [
+  { titulo: 'Vendas', texto: 'Para orçamentos, pedidos, estoque e entregas.', pessoas: equipe.filter((m) => m.cargo === 'Vendedor') },
+  { titulo: 'Engenharia e escritório', texto: 'Para assuntos técnicos e administrativos.', pessoas: equipe.filter((m) => m.cargo !== 'Vendedor') },
+]
+---
+<Pagina titulo="Nosso time: vendedores e contatos | Serra Negra, Alterosa" descricao="Conheça os vendedores, o engenheiro e a equipe da Serra Negra Materiais, em Alterosa-MG, e fale direto com cada um pelo WhatsApp." trilha={trilha} foto={turma}>
+  <Abertura titulo="As pessoas da Serra Negra" texto="Escolha com quem falar e chame direto no WhatsApp." trilha={trilha} foto={{ img: turma, alt: 'Equipe da Serra Negra reunida em uma praça à noite' }}>
+    <BotaoWhatsapp texto="WhatsApp da loja" />
+  </Abertura>
+  {grupos.map((g, i) => (
+    <section class:list={['secao', i % 2 && 'cinza']}>
+      <div class="centro">
+        <div class="topo-secao"><h2>{g.titulo}</h2><p class="suave">{g.texto}</p></div>
+        <ul class="equipe grande">
+          {g.pessoas.map((m) => (
+            <li>
+              <Image src={m.img} alt={`Foto de ${m.nome}`} width={600} height={600} widths={[300, 600]} sizes="(min-width: 800px) 370px, 45vw" fit="cover" position="top" quality={65} />
+              <h3>{m.nome}</h3>
+              <p class="suave">{m.cargo}</p>
+              <a href={`https://wa.me/55${m.fone}?text=${encodeURIComponent(`Olá, gostaria de falar com ${m.nome}.`)}`} target="_blank" rel="noopener" aria-label={`Chamar ${m.nome} no WhatsApp`}>Chamar no WhatsApp</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="secao">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Como a equipe ajuda na sua obra</h2>
+        <p>O vendedor confere a lista, sugere a quantidade e avisa quando há uma opção melhor para o que você precisa.</p>
+        <p>O escritório cuida de documentos e pagamentos. Na fábrica e no pátio, a equipe produz, separa e carrega o material.</p>
+      </div>
+      <div class="pilha">
+        <h2>Quer trabalhar com a gente?</h2>
+        <p>Envie uma mensagem pelo site e escolha o assunto “Trabalhe conosco”. Conte sua experiência e deixe um telefone.</p>
+        <a class="botao contorno" href="/email">Enviar mensagem</a>
+      </div>
+    </div>
+  </section>
+  <Chamada />
+</Pagina>
