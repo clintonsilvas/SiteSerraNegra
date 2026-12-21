@@ -1,0 +1,107 @@
+---
+import '../styles/site.css'
+import '@fontsource-variable/archivo/wght.css'
+import fonte from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url'
+import { getImage } from 'astro:assets'
+import fachada from '../assets/img/frente.webp'
+import { loja } from '../data/loja.js'
+import Cabecalho from '../components/Cabecalho.astro'
+import Rodape from '../components/Rodape.astro'
+
+const { titulo, descricao, trilha = [], foto = fachada, indexar = true } = Astro.props
+
+const caminho = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/^\/index$/, '').replace(/\/$/, '') || '/'
+const canonica = loja.url + (caminho === '/' ? '/' : caminho)
+const compartilhar = await getImage({ src: foto, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 70 })
+const imagem = new URL(compartilhar.src, loja.url).href
+
+const dados = [
+  {
+    '@type': 'HardwareStore',
+    '@id': `${loja.url}/#loja`,
+    name: loja.nome,
+    url: `${loja.url}/`,
+    logo: `${loja.url}/icone-192.png`,
+    image: imagem,
+    telephone: loja.telefoneLink,
+    email: loja.email,
+    taxID: loja.cnpj,
+    foundingDate: String(loja.desde),
+    currenciesAccepted: 'BRL',
+    paymentAccepted: loja.pagamento.join(', '),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${loja.rua}, ${loja.bairro}`,
+      addressLocality: loja.cidade,
+      addressRegion: loja.estado,
+      addressCountry: 'BR',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: loja.latitude, longitude: loja.longitude },
+    hasMap: loja.mapa,
+    areaServed: ['Alterosa, MG', 'Sul de Minas Gerais'],
+    openingHoursSpecification: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:30', closes: '17:30' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '06:30', closes: '11:30' },
+    ],
+    sameAs: loja.redes.map((r) => r.url),
+  },
+]
+if (caminho === '/') {
+  dados.push({ '@type': 'WebSite', '@id': `${loja.url}/#site`, name: 'Serra Negra Materiais', url: `${loja.url}/`, inLanguage: 'pt-BR' })
+}
+if (trilha.length) {
+  dados.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nome: 'Início', url: '/' }, ...trilha].map((t, i) => ({
+      '@type': 'ListItem', position: i + 1, name: t.nome, item: loja.url + t.url,
+    })),
+  })
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': dados })
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101612" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Serra Negra Materiais" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {indexar && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <Cabecalho caminho={caminho} />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+    <!-- Google Analytics: carrega depois da página para não atrasar a abertura -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', 'G-ZWMEQ4PBHV')
+      addEventListener('load', () => {
+        const s = document.createElement('script')
+        s.async = true
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZWMEQ4PBHV'
+        document.head.append(s)
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+// Topo das páginas internas: caminho, título, texto curto e foto.
+import { Image } from 'astro:assets'
+const { titulo, texto, foto, trilha } = Astro.props
+---
+<div class="abertura verde">
+  <div class="texto">
+    <nav class="trilha" aria-label="Você está em">
+      <ol>
+        <li><a href="/">Início</a></li>
+        {trilha.map((t, i) => <li>{i < trilha.length - 1 ? <a href={t.url}>{t.nome}</a> : <span aria-current="page">{t.nome}</span>}</li>)}
+      </ol>
+    </nav>
+    <h1>{titulo}</h1>
+    <p>{texto}</p>
+    <div class="botoes"><slot /></div>
+  </div>
+  {foto && <Image src={foto.img} alt={foto.alt} width={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" quality={60} loading="eager" fetchpriority="high" />}
+</div>

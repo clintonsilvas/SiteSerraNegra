@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets'
+import Pagina from '../layouts/Pagina.astro'
+import BotaoWhatsapp from '../components/BotaoWhatsapp.astro'
+import ListaProdutos from '../components/ListaProdutos.astro'
+import Chamada from '../components/Chamada.astro'
+import Faq from '../components/Faq.astro'
+import { loja, numeros } from '../data/loja.js'
+import { produtos } from '../data/produtos.js'
+import { equipe } from '../data/equipe.js'
+import patio from '../assets/img/hero.webp'
+import fabrica from '../assets/img/fabrica.webp'
+import turma from '../assets/img/func.webp'
+
+const perguntas = [
+  { p: 'A Serra Negra entrega fora de Alterosa?', r: 'Sim. A loja fica em Alterosa e fazemos entregas no Sul de Minas. Mande a sua cidade pelo WhatsApp para confirmar o prazo e o frete.' },
+  { p: 'Quais são as formas de pagamento?', r: 'Aceitamos dinheiro, cartão e Pix.' },
+  { p: 'Como peço um orçamento?', r: 'Chame no WhatsApp (35) 3294-1140, ligue para o mesmo número ou envie uma mensagem pelo site. Também atendemos na loja.' },
+  { p: 'Vocês fabricam os blocos e as lajes?', r: 'Sim. As lajes pré-moldadas e os artefatos de cimento, como blocos e canaletas, são de fabricação própria.' },
+  { p: 'Qual é o horário de funcionamento?', r: 'De segunda a sexta, das 6h30 às 17h30. No sábado, das 6h30 às 11h30.' },
+]
+---
+<Pagina
+  titulo="Materiais para construção em Alterosa, MG | Serra Negra"
+  descricao="Loja de materiais para construção em Alterosa-MG desde 1990. Lajes, blocos, cimento, areia, hidráulica e acabamento, com entrega no Sul de Minas."
+  foto={patio}
+>
+  <div class="abertura casa verde">
+    <div class="texto">
+      <h1>Materiais para construção em Alterosa e no Sul de Minas</h1>
+      <p>Do alicerce ao acabamento, com fábrica própria de lajes e blocos. Atendendo desde {loja.desde}.</p>
+      <div class="botoes">
+        <BotaoWhatsapp />
+        <a class="botao contorno" href="/produtos">Ver produtos</a>
+      </div>
+    </div>
+    <Image src={patio} alt="Loja e pátio da Serra Negra Materiais para Construção em Alterosa" width={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" quality={60} loading="eager" fetchpriority="high" />
+  </div>
+
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao">
+        <h2>Tudo para a sua obra em um só lugar</h2>
+        <p class="suave">Escolha uma linha para ver o que temos, como calcular a quantidade e o que informar no orçamento.</p>
+      </div>
+      <ListaProdutos lista={produtos} />
+    </div>
+  </section>
+
+  <section class="secao cinza">
+    <div class="centro dois">
+      <Image class="foto" src={fabrica} alt="Fábrica da Serra Negra com blocos de cimento empilhados no pátio" width={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 100vw" quality={60} />
+      <div class="pilha">
+        <h2>Blocos e lajes direto da nossa fábrica</h2>
+        <p>Produzimos lajes pré-moldadas, blocos, canaletas, tubos, postes e moirões. Você combina quantidade, medida e data com quem fabrica.</p>
+        <p>Vendemos no atacado e no varejo, para construtoras, pedreiros, produtores rurais e para quem está construindo a primeira casa.</p>
+        <div class="botoes">
+          <a class="botao" href="/produtos/artefatos-de-cimento">Ver artefatos de cimento</a>
+          <a class="botao contorno" href="/produtos/lajes-pre-moldadas">Ver lajes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="centro">
+      <div class="topo-secao"><h2>Como comprar</h2></div>
+      <ol class="passos">
+        <li><h3>Mande a lista</h3><p class="suave">Envie os materiais ou as medidas da obra pelo WhatsApp. Uma foto da lista do pedreiro já serve.</p></li>
+        <li><h3>Receba o orçamento</h3><p class="suave">A equipe confere as quantidades, tira dúvidas e informa o valor, o prazo e o frete.</p></li>
+        <li><h3>Retire ou receba na obra</h3><p class="suave">Pague com dinheiro, cartão ou Pix. Retire na loja ou combine a entrega no Sul de Minas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao verde">
+    <div class="centro">
+      <dl class="numeros">{numeros.map((n) => <div><dt>{n.valor}</dt><dd>{n.texto}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="centro dois">
+      <div class="pilha">
+        <h2>Uma loja de Alterosa, feita por gente daqui</h2>
+        <p>A Serra Negra está no mercado desde {loja.desde}. Trabalhamos com ética, compromisso e dedicação, da base ao acabamento.</p>
+        <p>Temos estrutura própria e uma equipe que conhece o material que vende. Isso deixa o atendimento mais rápido e a compra mais certa.</p>
+        <a class="botao contorno" href="/sobre">Conhecer a Serra Negra</a>
+      </div>
+      <Image class="foto" src={turma} alt="Equipe da Serra Negra reunida em uma praça à noite" width={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 100vw" quality={60} />
+    </div>
+  </section>
+
+  <section class="secao cinza">
+    <div class="centro">
+      <div class="topo-secao">
+        <h2>Fale com quem entende</h2>
+        <p class="suave">Escolha um vendedor e chame direto no WhatsApp.</p>
+      </div>
+      <ul class="equipe">
+        {equipe.filter((m) => m.cargo === 'Vendedor').map((m) => (
+          <li>
+            <Image src={m.img} alt={`Foto de ${m.nome}`} width={360} height={360} fit="cover" position="top" quality={65} />
+            <h3>{m.nome}</h3>
+            <a href={`https://wa.me/55${m.fone}?text=${encodeURIComponent(`Olá, gostaria de falar com ${m.nome}.`)}`} target="_blank" rel="noopener" aria-label={`Chamar ${m.nome} no WhatsApp`}>WhatsApp</a>
+          </li>
+        ))}
+      </ul>
+      <p style="margin-top:28px"><a href="/time">Ver todo o time</a></p>
+    </div>
+  </section>
+
+  <Faq perguntas={perguntas} />
+
+  <section class="secao cinza">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Visite a loja</h2>
+        <address>{loja.rua}, {loja.bairro}<br />{loja.cidade} - {loja.estado}</address>
+        <p>Temos estacionamento próprio. Venha tomar um café e trazer a lista da sua obra.</p>
+        <div class="botoes">
+          <a class="botao" href={loja.mapa} target="_blank" rel="noopener">Como chegar</a>
+          <a class="botao contorno" href="/contato">Ver contatos</a>
+        </div>
+      </div>
+      <table>
+        <tbody>{loja.horarios.map((h) => <tr><th scope="row">{h.dias}</th><td>{h.horas}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <Chamada />
+</Pagina>

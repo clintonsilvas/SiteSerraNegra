@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets'
+import Pagina from '../layouts/Pagina.astro'
+import Abertura from '../components/Abertura.astro'
+import Chamada from '../components/Chamada.astro'
+import { loja } from '../data/loja.js'
+import turma from '../assets/img/func.webp'
+import producao from '../assets/img/fabric.webp'
+
+const trilha = [{ nome: 'Sobre', url: '/sobre' }]
+const valores = [
+  { nome: 'Produtos de qualidade', texto: 'Trabalhamos com marcas conhecidas e com peças da nossa própria fábrica.' },
+  { nome: 'Preço justo', texto: 'O orçamento é feito para a sua obra, sem empurrar o que você não precisa.' },
+  { nome: 'Atendimento personalizado', texto: 'Você fala com um vendedor de verdade, que acompanha o seu pedido.' },
+  { nome: 'Entrega rápida', texto: 'O material sai da loja ou da fábrica direto para a obra.' },
+  { nome: 'Facilidade no pagamento', texto: 'Aceitamos dinheiro, cartão e Pix.' },
+]
+---
+<Pagina titulo="Sobre a Serra Negra Materiais para Construção | Alterosa" descricao="Desde 1990 em Alterosa-MG, a Serra Negra vende materiais para construção e fabrica lajes e artefatos de cimento. Conheça a loja, a fábrica e a equipe." trilha={trilha} foto={turma}>
+  <Abertura titulo="Construindo em Alterosa desde 1990" texto="Uma loja da cidade, com fábrica própria e uma equipe que acompanha a obra do começo ao fim." trilha={trilha} foto={{ img: turma, alt: 'Equipe da Serra Negra reunida em uma praça à noite' }}>
+    <a class="botao" href="/time">Conhecer o time</a>
+  </Abertura>
+  <section class="secao">
+    <div class="centro dois alto">
+      <h2>Mais de três décadas ajudando a levantar casas</h2>
+      <div class="pilha">
+        <p>A Serra Negra Materiais para Construção está em Alterosa, no Sul de Minas, desde {loja.desde}. Nesse tempo, ajudou a construir e reformar casas, comércios e propriedades rurais da região.</p>
+        <p>Sempre trabalhamos com ética, compromisso e dedicação para entregar o melhor aos nossos clientes, da base ao acabamento.</p>
+        <p>Hoje reunimos loja, pátio e fábrica. Isso permite atender quem precisa de um saco de cimento e quem precisa de todo o material da obra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro">
+      <div class="topo-secao"><h2>O que você pode esperar</h2></div>
+      <ul class="itens">{valores.map((v) => <li><h3>{v.nome}</h3><p>{v.texto}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="centro dois">
+      <Image class="foto" src={producao} alt="Produção de blocos de cimento dentro da fábrica, com esteira e empilhadeira" width={1200} widths={[480, 800, 1200]} sizes="(min-width: 900px) 560px, 100vw" quality={60} />
+      <div class="pilha">
+        <h2>Fábrica própria de artefatos de cimento</h2>
+        <p>Na nossa fábrica saem blocos, canaletas, tubos, postes, moirões e lajes pré-moldadas.</p>
+        <p>Produzir aqui encurta o caminho até a obra e dá mais controle sobre a qualidade de cada peça.</p>
+        <div class="botoes">
+          <a class="botao" href="/produtos/artefatos-de-cimento">Artefatos de cimento</a>
+          <a class="botao contorno" href="/produtos/lajes-pre-moldadas">Lajes pré-moldadas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="secao cinza">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <h2>Onde atendemos</h2>
+        <p>A loja é fixa em Alterosa, na {loja.rua}, bairro {loja.bairro}. As entregas chegam ao Sul de Minas.</p>
+        <a href="/contato">Ver endereço, mapa e horários</a>
+      </div>
+      <div class="pilha">
+        <h2>Quem atende você</h2>
+        <p>São 29 colaboradores entre loja, escritório, fábrica e entrega. Os vendedores têm WhatsApp próprio, para você falar sempre com a mesma pessoa.</p>
+        <a href="/time">Ver o time e os contatos</a>
+      </div>
+    </div>
+  </section>
+  <Chamada titulo="Está começando uma obra?" />
+</Pagina>

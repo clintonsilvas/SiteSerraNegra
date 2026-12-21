@@ -1,0 +1,73 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import BotaoWhatsapp from '../components/BotaoWhatsapp.astro'
+import { loja } from '../data/loja.js'
+
+const trilha = [{ nome: 'Contato', url: '/contato' }, { nome: 'Enviar mensagem', url: '/email' }]
+---
+<Pagina titulo="Enviar mensagem e pedir orçamento | Serra Negra, Alterosa" descricao="Envie seu pedido de orçamento, dúvida ou sugestão para a Serra Negra Materiais, em Alterosa-MG. Respondemos em horário comercial." trilha={trilha}>
+  <section class="secao">
+    <div class="centro dois alto">
+      <div class="pilha">
+        <nav class="trilha suave" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/contato">Contato</a></li><li><span aria-current="page">Enviar mensagem</span></li></ol></nav>
+        <h1>Envie sua mensagem</h1>
+        <p>Peça um orçamento, tire uma dúvida ou deixe uma sugestão. Respondemos em horário comercial, normalmente no mesmo dia útil.</p>
+        <h2>O que escrever em um orçamento</h2>
+        <ul class="marcadores">
+          <li>Os materiais e as quantidades</li>
+          <li>As medidas, se você não souber a quantidade</li>
+          <li>A cidade da obra</li>
+          <li>Quando você precisa receber</li>
+        </ul>
+        <h2>Tem pressa?</h2>
+        <p>Pelo WhatsApp ou telefone a resposta é mais rápida: <a href={`tel:${loja.telefoneLink}`}>{loja.telefone}</a>.</p>
+        <BotaoWhatsapp texto="Chamar no WhatsApp" classe="contorno" />
+      </div>
+      <form id="form-contato" action="/api/contato" method="post">
+        <label>Nome<input id="nome" name="nome" type="text" required maxlength="100" autocomplete="name" /></label>
+        <label>E-mail<input id="email" name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+        <label>Telefone ou WhatsApp (opcional)<input id="telefone" name="telefone" type="tel" maxlength="20" autocomplete="tel" /></label>
+        <label>Assunto
+          <select id="assunto" name="assunto">
+            <option>Orçamento</option><option>Dúvida sobre produto</option><option>Entrega</option><option>Trabalhe conosco</option><option>Outro</option>
+          </select>
+        </label>
+        <label>Mensagem<textarea id="mensagem" name="mensagem" required rows="7" maxlength="2000"></textarea></label>
+        <!-- Campo escondido: só robô preenche -->
+        <div class="oculto" aria-hidden="true"><label>Não preencha<input id="site" name="site" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="botao" type="submit">Enviar mensagem</button>
+        <p class="aviso" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Pagina>
+<script is:inline>
+  {
+    const form = document.getElementById('form-contato')
+    const botao = form.querySelector('button')
+    const aviso = form.querySelector('.aviso')
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      botao.disabled = true
+      botao.textContent = 'Enviando...'
+      aviso.className = 'aviso'
+      aviso.textContent = ''
+      try {
+        const resposta = await fetch('/api/contato', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        })
+        const dados = await resposta.json().catch(() => ({}))
+        if (!resposta.ok || !dados.ok) throw new Error(dados.erro || 'Não foi possível enviar.')
+        form.reset()
+        aviso.textContent = 'Mensagem enviada. Obrigado, em breve retornaremos.'
+      } catch (erro) {
+        aviso.className = 'aviso erro'
+        aviso.textContent = `${erro.message} Tente de novo ou ligue para (35) 3294-1140.`
+      }
+      botao.disabled = false
+      botao.textContent = 'Enviar mensagem'
+    })
+  }
+</script>
